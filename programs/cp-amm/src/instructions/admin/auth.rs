@@ -5,11 +5,15 @@ pub mod admin {
     use anchor_lang::pubkey;
 
     // https://app.squads.so/squads/3YyYuJDv6nxq94DLioHnh6dizBDy5vjhnbipUTNU4z6r/members
-    #[cfg(not(feature = "devnet"))]
+    #[cfg(not(any(feature = "devnet", feature = "solcollege-devnet")))]
     pub const ADMIN: Pubkey = pubkey!("3YyYuJDv6nxq94DLioHnh6dizBDy5vjhnbipUTNU4z6r");
 
-    #[cfg(feature = "devnet")]
+    #[cfg(all(feature = "devnet", not(feature = "solcollege-devnet")))]
     pub const ADMIN: Pubkey = pubkey!("DHLXnJdACTY83yKwnUkeoDjqi4QBbsYGa1v8tJL76ViX");
+
+    // Sol.College devnet lab deployer
+    #[cfg(feature = "solcollege-devnet")]
+    pub const ADMIN: Pubkey = pubkey!("BP1uwSaTHXvgN8sPQJgaor6iBoT3KYjnZNnkvJr71zDv");
 }
 
 #[cfg(feature = "local")]

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meteora DAMM v2 on Devnet · Sol.College</title>
+<meta name="description" content="Swap SOL and scUSDC, open a liquidity position NFT, claim its fees and remove liquidity on Sol.College's own Devnet deployment of Meteora's DAMM v2 (cp-amm).">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="wrap">
+  <header class="center">
+    <h1>Meteora DAMM v2 on Devnet</h1>
+    <p class="sub">Meteora's Dynamic AMM v2 (cp-amm), deployed by Sol.College on Solana Devnet. <a href="/explore/meteora-damm-v2/">Read the lesson</a></p>
+  </header>
+  <section class="card">
+    <h2>SOL / scUSDC pool</h2>
+    <dl class="grid">
+      <dt>Price</dt><dd data-testid="price" class="mono">loading…</dd>
+      <dt>SOL in pool</dt><dd data-testid="reserve-sol" class="mono">…</dd>
+      <dt>scUSDC in pool</dt><dd data-testid="reserve-usdc" class="mono">…</dd>
+      <dt>Liquidity</dt><dd data-testid="liquidity" class="mono break">…</dd>
+      <dt>Trade fee</dt><dd class="mono" data-testid="fee">…</dd>
+      <dt>Price range</dt><dd class="mono">full range</dd>
+    </dl>
+    <p class="small break">Program <a id="prog-link" class="mono"></a> · pool <a id="pool-link" class="mono"></a></p>
+  </section>
+  <section class="card" id="wallet-card">
+    <div id="connect-area" class="center"><button id="connect" class="btn">Connect Wallet</button><div id="wallet-list" class="list" hidden></div></div>
+    <div id="account" hidden>
+      <dl class="grid"><dt>Wallet</dt><dd class="mono break" data-testid="wallet"></dd><dt>SOL</dt><dd class="mono" data-testid="bal-sol"></dd><dt>scUSDC</dt><dd class="mono" data-testid="bal-usdc"></dd></dl>
+      <p class="small">Needs Devnet SOL: <a href="https://faucet.solana.com" target="_blank" rel="noopener">faucet.solana.com</a>. Get scUSDC by swapping SOL below.</p>
+    </div>
+  </section>
+  <section class="card" id="swap-card" hidden>
+    <h2>1 · Swap</h2>
+    <div class="seg" role="group" aria-label="Swap direction">
+      <button id="dir-sol" class="segbtn on">SOL → scUSDC</button><button id="dir-usdc" class="segbtn">scUSDC → SOL</button>
+    </div>
+    <label class="field"><span id="swap-unit">You pay (SOL)</span><input id="swap-amt" aria-label="Swap amount" inputmode="decimal" placeholder="e.g. 0.05" autocomplete="off"></label>
+    <p class="small" data-testid="quote" id="quote">Enter an amount to see the quote.</p>
+    <button id="swap" class="btn wide">Swap (1% max slippage)</button>
+  </section>
+  <section class="card" id="lp-card" hidden>
+    <h2>2 · Provide liquidity</h2>
+    <p class="small">Liquidity lives in a position, an NFT in your wallet. The first deposit mints one; later deposits add to it. It earns its share of the 0.25% fee on every swap, in both tokens.</p>
+    <label class="field"><span>SOL to deposit</span><input id="lp-amt" aria-label="Liquidity SOL amount" inputmode="decimal" placeholder="e.g. 0.02" autocomplete="off"></label>
+    <p class="small" id="lp-quote" data-testid="lp-quote">Enter an amount to see the matching scUSDC.</p>
+    <button id="deposit" class="btn wide">Add liquidity</button>
+  </section>
+  <section class="card" id="pos-card" hidden>
+    <h2>3 · Your position</h2>
+    <dl class="grid"><dt>Position NFT</dt><dd class="mono break" data-testid="pos-nft">none yet</dd><dt>Liquidity</dt><dd class="mono break" data-testid="pos-liq">0</dd><dt>Pool share</dt><dd class="mono" data-testid="pos-share">0%</dd><dt>Worth</dt><dd class="mono" data-testid="pos-worth">–</dd><dt>Unclaimed fees</dt><dd class="mono" data-testid="pos-fees">–</dd></dl>
+    <button id="claim" class="btn wide">Claim fees</button>
+    <label class="field" style="margin-top:.9rem"><span>Percent of liquidity to remove</span><input id="wd-pct" aria-label="Percent of liquidity to remove" inputmode="decimal" placeholder="e.g. 50" autocomplete="off"></label>
+    <p class="small">Removing 100% also claims the fees, closes the position and burns its NFT, returning the rent.</p>
+    <button id="withdraw" class="btn wide">Remove liquidity</button>
+  </section>
+  <section class="card"><h2>Status</h2><p data-testid="status" id="status" class="break small">Ready.</p></section>
+  <footer class="center small">Devnet only. Transactions are built from the program's IDL with @coral-xyz/anchor 0.32.1 and @solana/web3.js 1.98.4; quotes use @meteora-ag/cp-amm-sdk 1.5.1 math. Source: <a href="https://github.com/Blockchains/damm-v2/tree/sol-college-devnet/solcollege-devnet">Blockchains/damm-v2</a>.</footer>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

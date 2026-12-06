@@ -18,6 +18,8 @@ cpi = ["no-entrypoint", "no-custom-entrypoint"]
 default = ["no-entrypoint"]
 local = []
 devnet = []
+# Sol.College devnet lab: own program id, lab deployer as admin. Off by default; upstream builds are unchanged.
+solcollege-devnet = []
 idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
 custom-heap = []
 custom-panic = []

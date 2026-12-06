@@ -39,7 +39,12 @@ pub use entrypoint::entrypoint;
 
 pub mod params;
 
+#[cfg(not(feature = "solcollege-devnet"))]
 declare_id!("cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG");
+
+// Sol.College devnet lab deployment (https://sol.college/dapps/meteora-damm-v2/)
+#[cfg(feature = "solcollege-devnet")]
+declare_id!("EJreiEgahEzb5fjakb5bS1kz4TFGxk6mPezTWvc5od17");
 
 // Only for IDL generation
 #[cfg(feature = "idl-build")]

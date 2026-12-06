@@ -28,3 +28,7 @@
 {"t":"2026-12-06T20:21:21.547Z","label":"quote-check swap2 mode 2 3000000","ok":true,"sig":"3kctd9pvz3JbhC1atFjBADdA2oG5crkgSHhFoQWXA7nxLJdw9GePZnLVEQkoH16c514J2dp1SvXAAvr7EdLcWjzT"}
 {"t":"2026-12-06T20:21:24.644Z","label":"quote-check swap2 mode 1 7777777","ok":true,"sig":"UDTkT7jvpbhLgtYYxZnwsKuQJ7UtbfwTJv3qQFMNxXEoPLY7xCfv9BR4f9CjUUSr9pMgkRiN2VLeKh27F49yY9z"}
 {"t":"2026-12-06T20:21:28.551Z","label":"quote-check swap2 mode 0 1234567","ok":true,"sig":"3WLMxvVbDSDbkE6HP9JKEompR18rrgMimQ48dzQ9K719ec9xGPjALqJzi3KxVdR23eKUTNSotwQtp2vH3pHR2GoH"}
+{"t":"2026-12-06T20:27:08.517Z","label":"sdk-parity: claim_position_fee","ok":true,"sig":"4LjWbbTgtHw9XgNep1Roso7W7tsdqF6zqVXchXXNH6MJRKjvGjkmWvSUnJ1x8DTVtT5DmTnczNsHMrp2rkpXwfpa"}
+{"t":"2026-12-06T20:27:11.361Z","label":"sdk-parity: add_liquidity from getDepositQuote(0.01 SOL)","ok":true,"sig":"5Zm1SYbVc6MqBsnfE9ZHwsSHCGrFBLwVfv7bS5AV1oGjf3Lqkabm6JudDKptUQsFVSc8yxu4g3Z7tLYQEX7UDRLD"}
+{"t":"2026-12-06T20:27:13.989Z","label":"sdk-parity: remove_liquidity with getWithdrawQuote thresholds","ok":true,"sig":"2Y6G2BZVNXpyQTDWQY4fCd3zBvZLD97r1BKfdvEeQsGK1J54RKkNLWbJFnn5ZhwiXFuXCkYnhyH79H5S39bSD1LD"}
+{"t":"2026-12-06T20:27:14.510Z","label":"sdk parity","unclaimed_pred":["978","200"],"claimed":["978","200"],"deposit_pred":["10000000","10000000","1461871"],"deposit_paid":["10000000","1461871"],"withdraw_pred":["9999999","1461870"],"withdraw_got":["9999999","1461870"]}

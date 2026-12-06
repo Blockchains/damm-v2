@@ -12,16 +12,24 @@ MCPA is a brand new AMM program of Meteora that includes almost all features fro
 
 ### Admin
 
-- create_config: create a static config key that includes all pre-defined parameters when user create pools with that config key.
-- create_dynamic_config: create a dynamic config key that only define pool creator authority.
-- create_token_badge: whitelist token mint, that has non-permissionless extensions (token2022)
-- create_claim_fee_operator: whitelist an address to claim protocol fee
-- close_claim_fee_operato: unwhitelist the address to claim protocol fee
-- close_config: close a config key
-- initialize_reward: initialize an on-chain liquidity mining for a pool
-- update_reward_funder: update a whitelisted address to fund rewards for on-chain liquidity mining
-- update_reward_duration: update reward duration for liquidity mining
-- set_pool_status: enable or disable pools. If pool is disabled, user can only be able to withdraw, can't add liquidity or swap
+- create_operator_account: create an operator account for a whitelisted address with a permission bitmask (see `OperatorPermission`)
+- close_operator_account: close an operator account (signed by the admin or by the operator itself)
+
+### Operator (requires the listed `OperatorPermission`)
+
+- create_config (`CreateConfigKey`): create a static config key that includes all pre-defined parameters when user create pools with that config key.
+- create_dynamic_config (`CreateConfigKey`): create a dynamic config key that only define pool creator authority.
+- close_config (`RemoveConfigKey`): close a config key
+- create_token_badge (`CreateTokenBadge`): whitelist token mint, that has non-permissionless extensions (token2022)
+- close_token_badge (`CloseTokenBadge`): remove a token badge
+- set_pool_status (`SetPoolStatus`): enable or disable pools. If pool is disabled, user can only be able to withdraw, can't add liquidity or swap
+- update_pool_fees (`UpdatePoolFees`): update the base fee or dynamic fee of a pool
+- fix_pool_fee_params (`UpdatePoolFees`): fix the fee parameters of a pool
+- zero_pool_rate_limiter (`FixPool`): reset a pool's rate limiter fee
+- initialize_circuit_breaker / close_circuit_breaker (`CircuitBreaker`): pause or resume groups of program actions
+- initialize_reward (`InitializeReward`): initialize an on-chain liquidity mining for a pool. The pool creator can also call it for reward index 0
+- update_reward_funder (`UpdateRewardFunder`): update a whitelisted address to fund rewards for on-chain liquidity mining. The pool creator can also call it for reward index 0
+- update_reward_duration (`UpdateRewardDuration`): update reward duration for liquidity mining. The pool creator can also call it for reward index 0
 
 ### Keeper to claim protocol fee
 
@@ -29,8 +37,9 @@ MCPA is a brand new AMM program of Meteora that includes almost all features fro
 
 ### Token team (who run on-chain liquidity mining)
 
-- fund_reward: fund reward for on-chain liquidity mining
-- withdraw_ineligible_reward: withdraw ineligible reward
+- fund_reward: fund reward for on-chain liquidity mining (signed by the reward funder)
+- withdraw_ineligible_reward: withdraw ineligible reward (signed by the reward funder)
+- withdraw_dead_liquidity_reward: withdraw reward accrued to the pool's `DEAD_LIQUIDITY` share (signed by the reward funder)
 
 ### Token deployer
 
@@ -44,15 +53,20 @@ MCPA is a brand new AMM program of Meteora that includes almost all features fro
 - add_liquidity: add liquidity to a pool
 - remove_liquidity: remove liquidity from a pool
 - remove_all_liquidity: remove all liquidity from a pool
+- close_position: close an empty position and its position nft
 - claim_position_fee: claim position fee
 - lock_position: lock position with a vesting schedule
+- lock_inner_position: lock position with a vesting schedule stored inside the position account
 - refresh_vesting: refresh vesting schedule
 - permanent_lock_position: lock position permanently
 - claim_reward: claim rewards from on-chain liquidity mining
+- split_position / split_position2: move a share of a position's liquidity, fees and rewards into another position
+- update_delegate_permission: set which actions a position delegate may perform (see `PositionDelegatePermission`)
 
 ### Trading bot/ user swap with pools
 
-- swap: swap with the pool
+- swap: swap with the pool (exact in)
+- swap2: swap with the pool in exact in, partial fill or exact out mode
 
 ## Config key state
 
